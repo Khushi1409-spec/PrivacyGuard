@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000/api";
+const API_URL = "https://privacyguard-9ywg.onrender.com/api";
 
 // Upload PDF to the local backend
 export async function uploadPDFToBackend(file) {
