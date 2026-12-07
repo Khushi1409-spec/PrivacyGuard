@@ -9,10 +9,21 @@ import remoteAnalysisRoutes from "./remoteAnalysisRoutes.js";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Allow the local Vite frontend.
+// Allow local frontend and deployed Vercel frontend.
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Origin not allowed by CORS."));
+    },
     methods: ["GET", "POST"],
     allowedHeaders: ["Content-Type"],
   })
@@ -92,9 +103,7 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start backend.
-app.listen(PORT, "127.0.0.1", () => {
-  console.log(
-    `PrivacyGuard Backend running at http://127.0.0.1:${PORT}`
-  );
+// Start backend. Render requires listening on 0.0.0.0.
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`PrivacyGuard Backend running on port ${PORT}`);
 });
