@@ -1,16 +1,105 @@
-# React + Vite
+# PrivacyGuard – Smart Document Privacy Protection
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+PrivacyGuard is a web-based document privacy protection application designed to detect and securely redact sensitive information from PDF documents.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **PDF Upload:** Upload PDF documents for privacy analysis.
+- **Sensitive Information Detection:** Identify potentially sensitive information.
+- **Visual Masking:** Preview detected information before redaction.
+- **Secure PDF Redaction:** Permanently redact selected areas from PDF documents.
+- **Audit Report:** Generate downloadable JSON reports containing document analysis details.
+- **Execution Transparency:** Maintain logs of completed operations.
+- **Privacy-focused Processing:** Protect sensitive information during document processing.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- CSS
 
-## Expanding the ESLint configuration
+### Backend
+- Node.js
+- Express.js
+- Python 3
+- PyMuPDF
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Deployment
+- Vercel – Frontend
+- Render – Backend
+
+## Live Application
+
+- Frontend: Add your Vercel deployment URL here.
+- Backend: https://privacyguard-9ywg.onrender.com/
+
+## Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Khushi1409-spec/PrivacyGuard.git
+cd PrivacyGuard
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Install Python dependencies
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+### 4. Start the backend
+
+```bash
+node backend/server.js
+```
+
+### 5. Start the frontend
+
+Open another terminal and run:
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite in your browser.
+
+## Project Structure
+
+```text
+PrivacyGuard/
+├── backend/
+│   ├── server.js
+│   ├── uploadRoutes.js
+│   ├── redactionRoutes.js
+│   ├── remoteAnalysisRoutes.js
+│   └── Python processing files
+├── src/
+│   ├── services/
+│   ├── App.jsx
+│   └── App.css
+├── public/
+├── package.json
+└── README.md
+```
+
+## Future Improvements
+
+- Advanced sensitive information detection
+- Improved document analysis
+- Enhanced privacy and security controls
+- Support for additional document formats
+
+## Author
+
+Developed as a document privacy protection project.
+
+**PrivacyGuard – Your Documents, Your Privacy.**
