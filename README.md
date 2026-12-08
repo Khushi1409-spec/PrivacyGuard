@@ -103,3 +103,18 @@ PrivacyGuard/
 Developed as a document privacy protection project.
 
 **PrivacyGuard – Your Documents, Your Privacy.**
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[React + Vite Frontend]
+    B --> C[Upload PDF]
+    C --> D[PDF Analysis and Sensitive Data Detection]
+    D --> E[Preview and Select Redactions]
+    E --> F[Express Backend API]
+    F --> G[Python + PyMuPDF]
+    G --> H[Protected PDF]
+    H --> I[Download Protected PDF]
+    B --> J[JSON Audit Report]
+    B --> K[Execution Logs]
+```
