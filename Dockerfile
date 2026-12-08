@@ -17,12 +17,21 @@ RUN npm install --omit=dev
 # Copy project files
 COPY . .
 
-# Install Python dependencies
+# Create Python virtual environment
 RUN python3 -m venv /opt/venv
-RUN /opt/venv/bin/pip install --no-cache-dir -r backend/requirements.txt
 
-# Make Python available to Node.js
+# Upgrade pip
+RUN /opt/venv/bin/python -m pip install --upgrade pip
+
+# Install Python dependencies
+RUN /opt/venv/bin/python -m pip install --no-cache-dir -r backend/requirements.txt
+
+# Verify PyMuPDF installation
+RUN /opt/venv/bin/python -c "import fitz; print('PyMuPDF installed successfully')"
+
+# Make virtual environment Python available to Node.js
 ENV PATH="/opt/venv/bin:$PATH"
+ENV PYTHON_PATH="/opt/venv/bin/python"
 ENV NODE_ENV=production
 
 EXPOSE 5000
